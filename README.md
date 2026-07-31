@@ -46,9 +46,16 @@ cd ai-service && pip install -r requirements.txt && uvicorn main:app --reload
 cd frontend && npm install && npm run dev
 ```
 
-## Design decisions worth knowing about
+## Design Decisions
 
-- **Why a separate AI microservice instead of calling OpenAI from Node directly:** isolates the AI provider dependency, timeout handling, and rate limits from the core ticket API. If OpenAI is slow or down, ticket creation and messaging still work — AI actions fail gracefully (502) instead of taking the whole request down with them.
-- **Why Redis is cache-aside, not source of truth:** ticket lists are read far more often than written, so GET /tickets is cached per (role, user, status) for 30s and invalidated on any ticket/message write. Postgres via Prisma remains the single source of truth.
-- **Why centroid-style "assign to me" instead of a dispatch algorithm:** kept deliberately simple for v1 — any agent can pick up any unassigned ticket. A real dispatch/round-robin system would be a reasonable next iteration.
-- **Known gap:** no automated test suite yet (unit/integration tests for the ticket service and auth flow would be the next priority before calling this production-ready).
+- **AI Microservice:** AI functionality is isolated into a separate FastAPI service, allowing the core ticketing system to continue operating even if the AI provider is unavailable.
+- **Redis Caching:** Uses a cache-aside strategy to cache frequently accessed ticket lists while PostgreSQL remains the source of truth.
+- **Ticket Assignment:** Agents can manually claim unassigned tickets, keeping the assignment workflow simple and extensible.
+
+## Future Improvements
+
+- Add unit and integration tests using Jest and Pytest.
+- Implement automated ticket assignment and load balancing.
+- Add rate limiting and request monitoring.
+- Improve observability with centralized logging and metrics.
+- Support multiple AI providers with configurable failover.
