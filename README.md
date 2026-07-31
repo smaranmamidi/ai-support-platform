@@ -1,6 +1,6 @@
 # AI Customer Support Platform
 
-A full-stack support-ticket platform (Zendesk-style) with AI-assisted reply drafting, conversation summarization, ticket classification, and sentiment analysis.
+A full-stack support-ticket platform with AI-assisted reply drafting, conversation summarization, ticket classification, and sentiment analysis.
 
 ## Architecture
 
