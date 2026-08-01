@@ -7,6 +7,10 @@ load_dotenv()
 
 app = FastAPI(title="AI Support Platform - AI Service")
 
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(app)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # internal service, called only by the Node backend

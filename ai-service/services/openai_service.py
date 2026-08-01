@@ -6,19 +6,19 @@ _client: OpenAI | None = None
 
 
 def get_client() -> OpenAI:
-    """Lazily construct the OpenAI client so importing this module doesn't
-    fail (or make a network call) when OPENAI_API_KEY isn't set yet, e.g.
-    during tests."""
     global _client
     if _client is None:
-        api_key = os.getenv("OPENAI_API_KEY")
+        api_key = os.getenv("GROQ_API_KEY")
         if not api_key:
-            raise RuntimeError("OPENAI_API_KEY is not set")
-        _client = OpenAI(api_key=api_key)
+            raise RuntimeError("GROQ_API_KEY is not set")
+        _client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1"
+        )
     return _client
 
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
 def suggest_reply(conversation: str) -> str:
